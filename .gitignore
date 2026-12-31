@@ -1,0 +1,24 @@
+# Build output
+target/
+tools/onnxruntime/
+dist/
+
+# Recordings and training
+recordings/
+train/.venv/
+train/data/
+train/runs/
+__pycache__/
+
+# Machine-specific
+.DS_Store
+.idea/
+.vscode/
+AGENTS.local.md
+.claude/settings.local.json
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem

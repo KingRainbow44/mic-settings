@@ -1,0 +1,13 @@
+[Unit]
+Description=Clean microphone for every app
+After=pipewire.service wireplumber.service
+Wants=pipewire.service
+
+[Service]
+# Change this line when the program is in another folder.
+ExecStart=%h/.local/bin/mic-settings daemon
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

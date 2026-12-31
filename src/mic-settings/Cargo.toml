@@ -1,0 +1,55 @@
+[package]
+name = "mic-settings"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+async-channel = "2.5.0"
+clap = { workspace = true }
+ctrlc = "3.5.2"
+gpui-kit = { workspace = true }
+hound = { workspace = true }
+jiff = "1.1.1"
+mic-settings-devices = { workspace = true }
+mic-settings-dsp = { workspace = true }
+mic-settings-model = { workspace = true }
+mic-settings-state = { workspace = true }
+thiserror = { workspace = true }
+tracing = "0.1.45"
+tracing-subscriber = "0.3.24"
+
+[target.'cfg(windows)'.dependencies]
+mic-settings-apo = { workspace = true }
+mic-settings-gpu = { workspace = true }
+ort = { version = "=2.0.0-rc.15", default-features = false, features = [
+    "api-24",
+    "directml",
+    "load-dynamic",
+    "std",
+] }
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Com",
+    "Win32_System_Console",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_UI_Accessibility",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+mic-settings-pw = { workspace = true }
+
+[dev-dependencies]
+gpui-kit = { workspace = true, features = ["test-support"] }
+
+[target.'cfg(windows)'.dev-dependencies]
+memmap2 = { workspace = true }
+
+[lints]
+workspace = true

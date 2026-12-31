@@ -1,0 +1,33 @@
+The trained networks of mic-settings
+
+These files hold trained weights:
+
+  crates/model/weights.bin       The network for the processor. It is also inside mic-settings.exe,
+                                 mic_settings_apo.dll and the Linux program.
+  crates/gpu/net/gpu_net.onnx    The network for the graphics card.
+
+Copyright (c) 2026 KingRainbow44
+They are licensed under Creative Commons Attribution-NonCommercial 4.0 International:
+https://creativecommons.org/licenses/by-nc/4.0/
+
+You may use, share and change them if you give credit, and NOT for commercial purposes. The reason is the
+sound they were trained on, part of which is for non-commercial use only. The code of mic-settings is
+separate and under the MIT License.
+
+They were trained on:
+
+  VCTK Corpus 0.92, by Junichi Yamagishi, Christophe Veaux and Kirsten MacDonald,
+  University of Edinburgh. Creative Commons Attribution 4.0.
+  https://datashare.ed.ac.uk/handle/10283/3443
+
+  FSD50K, by Eduardo Fonseca, Xavier Favory, Jordi Pons, Frederic Font and Xavier Serra.
+  Creative Commons Attribution 4.0. Each clip has its own licence: CC0, CC BY, CC BY-NC or
+  CC Sampling+. The dataset names the author of every clip.
+  https://zenodo.org/records/4060432
+
+  ESC-50, by Karol J. Piczak. Only its mouse clicks. Creative Commons Attribution-NonCommercial 3.0.
+  https://github.com/karolpiczak/ESC-50
+
+gpu_net.onnx was trained on from the published weights of DeepFilterNet3, by Hendrik Schröter, which are
+under the MIT License or Apache 2.0. We take MIT:
+https://github.com/Rikorose/DeepFilterNet

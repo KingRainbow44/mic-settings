@@ -1,0 +1,63 @@
+NOTICE
+
+The code of mic-settings is under the MIT License, see LICENSE. The trained networks are not: they are under
+Creative Commons Attribution-NonCommercial 4.0, see crates/model/WEIGHTS-LICENSE.txt. This file covers the
+third-party material in this repository and in the packages. The Rust crates that end up in a program are
+not listed here, except ort. Cargo.lock names all of them.
+
+
+Fonts in the program
+
+  src/mic-settings/assets/fonts/geist/, src/mic-settings/assets/fonts/geist-mono/
+  Copyright 2026 The Geist Project Authors (https://github.com/vercel/geist-font)
+  SIL Open Font License 1.1. Full text: OFL.txt in each folder.
+
+
+Test sound of the model (crates/model/tests/golden)
+
+The golden input and outputs are 4 seconds mixed from public clips:
+
+  VCTK Corpus, speaker p312. CC BY 4.0. https://datashare.ed.ac.uk/handle/10283/3443
+  FSD50K 103540, "closing_fridge_door.wav" by tschapajew. Sampling+ 1.0. https://zenodo.org/records/4060432
+  FSD50K 260951, "Spacebar" by JdeB90. CC0.
+  Freesound 155556 by BigKahuna360. CC0. Taken from ESC-50, which is CC BY-NC 3.0. https://github.com/karolpiczak/ESC-50
+
+The weights in crates/model/weights.bin were trained on VCTK, FSD50K and ESC-50. Their credits and terms are in
+crates/model/WEIGHTS-LICENSE.txt.
+
+The golden outputs of the GPU network (crates/gpu/tests/golden) are made from the same input, so from the same
+clips.
+
+
+DeepFilterNet3
+
+  https://github.com/Rikorose/DeepFilterNet, commit 7b14b89
+  Copyright (c) 2021 Hendrik Schröter
+  MIT License or Apache 2.0, as you choose. We take MIT. Full text: train/LICENSE-DeepFilterNet. A Windows package
+  has it as DeepFilterNet-LICENSE.txt.
+
+It covers these files. All of them are changed:
+
+  train/gpu_layers.py              The layers of DeepFilterNet3.
+  train/gpu_net.py                 In parts: the network made of those layers, without its look-ahead.
+  train/gpu_start.py               In parts: the loss, and how the published weights fit in.
+  crates/gpu/net/gpu_net.onnx      The weights were trained on from the published ones, with VCTK, FSD50K and
+                                   ESC-50. See crates/model/WEIGHTS-LICENSE.txt.
+
+
+Libraries of the GPU helper (Windows only)
+
+None of the two files is kept in this repository. tools/fetch-onnxruntime.ps1 downloads them from nuget.org,
+and a Windows package has them beside mic-settings.exe, unmodified, with their licence texts beside them.
+
+  onnxruntime.dll, from Microsoft.ML.OnnxRuntime.DirectML 1.24.4. MIT License.
+    Copyright (c) Microsoft Corporation. https://github.com/microsoft/onnxruntime
+    Texts: onnxruntime-LICENSE.txt, onnxruntime-ThirdPartyNotices.txt
+  DirectML.dll, from Microsoft.AI.DirectML 1.15.4. Microsoft Software License Terms, Microsoft DirectML.
+    It may be passed on only as part of a program, and only for Windows and Xbox.
+    Texts: DirectML-LICENSE.txt, DirectML-ThirdPartyNotices.txt
+
+mic-settings.exe itself holds the crate ort 2.0.0-rc.15, under the MIT License (the text is the one in LICENSE) or Apache 2.0.
+  https://github.com/pykeio/ort
+  Copyright (c) 2023-2026 pyke.io
+  Copyright (c) 2020 Nicolas Bigaouette

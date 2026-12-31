@@ -1,0 +1,25 @@
+[package]
+name = "mic-settings-pw"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+mic-settings-dsp = { workspace = true }
+mic-settings-model = { workspace = true }
+mic-settings-state = { workspace = true }
+pipewire = { workspace = true }
+thiserror = { workspace = true }
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+hound = { workspace = true }
+
+# The parts that need no PipeWire are tested on Windows too.
+[target.'cfg(not(target_os = "linux"))'.dev-dependencies]
+mic-settings-dsp = { workspace = true }
+mic-settings-model = { workspace = true }
+mic-settings-state = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,42 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "src/*", "tools/gate"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+[workspace.dependencies]
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
+gpui-kit = "1.1.0"
+hound = "3.5.1"
+memmap2 = "0.9.12"
+mic-settings-apo = { path = "crates/apo" }
+mic-settings-devices = { path = "crates/devices" }
+mic-settings-dsp = { path = "crates/dsp" }
+mic-settings-gpu = { path = "crates/gpu" }
+mic-settings-model = { path = "crates/model" }
+mic-settings-pw = { path = "crates/pw" }
+mic-settings-state = { path = "crates/state" }
+pipewire = { version = "0.10.1", features = ["v0_3_44"] }
+realfft = "3.5.1"
+serde = { version = "1.0.230", features = ["derive"] }
+thiserror = "2.0.24"
+toml = "1.2.3"
+windows = "0.101.0"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+excessive_nesting = "warn"
+
+# Without this a debug build needs longer for a frame than the frame lasts.
+[profile.dev.package.mic-settings-model]
+opt-level = 3
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+strip = true

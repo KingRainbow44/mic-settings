@@ -1,0 +1,9 @@
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0+cu128
+numpy==2.4.6
+scipy==1.17.1
+soundfile==0.14.0
+soxr==1.2.0
+onnx==1.24.0
+# The CPU build. The GPU builds have the same module name, so they go in folders of their own.
+onnxruntime==1.32.0

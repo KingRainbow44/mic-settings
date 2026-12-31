@@ -1,0 +1,61 @@
+name: Release packages
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Package (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Keep in sync with gate.yml.
+      - name: System libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libclang-dev \
+            libfontconfig-dev \
+            libpipewire-0.3-dev \
+            libwayland-dev \
+            libxcb1-dev \
+            libxkbcommon-dev \
+            libxkbcommon-x11-dev \
+            mesa-vulkan-drivers \
+            pkg-config
+      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
+        with:
+          tool: cargo-deny@0.22.3
+      - run: cargo run --locked -p mic-settings-gate
+      - name: Windows package
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          ./tools/package.ps1
+          ./tools/check-package.ps1 (Get-Item dist/*.zip)
+      - name: The network on the CPU
+        if: runner.os == 'Windows'
+        run: cargo test --locked --release -p mic-settings -- --ignored --exact gpu_helper::network::tests::a_step_gives_the_golden_output_on_the_cpu
+      - name: Linux package
+        if: runner.os == 'Linux'
+        run: |
+          bash tools/package.sh
+          bash tools/check-package.sh dist/*.tar.gz
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: dist/mic-settings-*
+          archive: false
+          if-no-files-found: error
